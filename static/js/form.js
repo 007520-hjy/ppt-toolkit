@@ -33,6 +33,10 @@ const FormBuilder = {
       const isError = field.required && !value.trim() ? ' has-error' : '';
 
       let inputHtml = '';
+      const aiBtn = field.type !== 'keyvalue_list'
+        ? `<button class="btn-ai" data-key="${field.key}" title="AI 帮我写" type="button">✨ AI帮我写</button>`
+        : '';
+
       if (field.type === 'textarea') {
         inputHtml = `<textarea id="field-${field.key}" placeholder="${this._escapeAttr(field.placeholder || '')}" data-key="${field.key}" data-required="${field.required}">${this._escapeHtml(value)}</textarea>`;
       } else if (field.type === 'keyvalue_list') {
@@ -43,7 +47,7 @@ const FormBuilder = {
 
       html += `<div class="form-group${isError}" id="fg-${field.key}">
         <label>${requiredMark} ${field.label} ${hintIcon}</label>
-        ${inputHtml}
+        <div class="input-row">${inputHtml}${aiBtn}</div>
         ${field.hint ? `<div class="field-hint">${field.hint}</div>` : ''}
         <div class="error-msg">请填写此项</div>
       </div>`;
@@ -149,6 +153,55 @@ const FormBuilder = {
         document.getElementById('example-content').classList.toggle('show');
       });
     }
+
+    // AI buttons
+    this._bindAI();
+  },
+
+  _bindAI() {
+    const aiBtns = document.querySelectorAll('.btn-ai');
+    if (aiBtns.length === 0) return;
+
+    aiBtns.forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const key = btn.dataset.key;
+        const field = this.fields.find(f => f.key === key);
+        if (!field) return;
+
+        btn.disabled = true;
+        btn.textContent = '⏳ 生成中...';
+
+        const existing = Wizard.state.formData[key] || '';
+        const sceneName = this.sceneData?.scenes?.[Wizard.state.scene]?.name || '';
+
+        try {
+          const result = await AIHelper.generate(
+            sceneName,
+            field.label,
+            field.hint || '',
+            existing
+          );
+
+          btn.disabled = false;
+          btn.textContent = '✨ AI帮我写';
+
+          if (result) {
+            const el = document.getElementById(`field-${key}`);
+            if (el) {
+              el.value = result;
+              Wizard.state.formData[key] = result;
+              Wizard._saveToStorage();
+              const fg = document.getElementById(`fg-${key}`);
+              if (fg) fg.classList.remove('has-error');
+            }
+          }
+        } catch (err) {
+          btn.disabled = false;
+          btn.textContent = '✨ AI帮我写';
+          alert('AI 生成失败: ' + (err.message || '请稍后重试'));
+        }
+      });
+    });
   },
 
   _saveKVData(key) {

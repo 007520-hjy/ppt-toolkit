@@ -3,7 +3,7 @@
  */
 const API = {
   /**
-   * POST slide data to backend and trigger .pptx download.
+   * POST slide data to backend, get download ID, then trigger download.
    * @param {Object} payload - {scene, title, slides, style}
    */
   async generatePPTX(payload) {
@@ -18,16 +18,13 @@ const API = {
       throw new Error(err.error || `服务器错误 (${resp.status})`);
     }
 
-    // Trigger download
-    const blob = await resp.blob();
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `${payload.title || '演示文稿'}.pptx`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
+    const result = await resp.json();
+    if (!result.download_id) {
+      throw new Error('服务器返回异常');
+    }
+
+    // Direct download via browser navigation — avoids blob issues
+    window.location.href = `/api/download/${result.download_id}`;
   },
 
   /**

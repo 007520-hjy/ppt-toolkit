@@ -25,10 +25,20 @@
     <!-- Step 1: Select Scene -->
     <div class="step-panel active" id="step-1">
       <h2>第一步：选择场景</h2>
-      <p class="step-desc">你想做什么类型的PPT？选一个开始吧</p>
+      <p class="step-desc">选一个场景，然后描述你想要的内容，AI 帮你一键生成</p>
       <div class="scene-grid" id="scene-grid">
-        <!-- Populated by ScenePicker -->
         <div style="grid-column:1/-1;text-align:center;padding:40px;color:#94A3B8">加载中...</div>
+      </div>
+
+      <!-- AI Generation -->
+      <div id="ai-generate-section" style="display:none;margin-top:24px;padding:20px;background:var(--light-bg);border-radius:12px;">
+        <h3 style="font-size:16px;margin-bottom:8px;">🤖 AI 智能生成</h3>
+        <p style="font-size:13px;color:#64748B;margin-bottom:12px;">描述你想要的内容，AI 自动生成整份PPT</p>
+        <div class="input-row">
+          <textarea id="ai-description" placeholder="例如：我要向领导汇报5月份产品研发工作，完成了用户系统重构（性能提升40%），上线了智能推荐模块（点击率提升25%），修复了12个关键bug。下阶段计划完成支付模块、招聘2名前端..." style="flex:1;min-height:80px;"></textarea>
+          <button class="btn btn-primary" id="btn-ai-generate" style="flex-shrink:0;height:fit-content;">✨ AI 生成整份PPT</button>
+        </div>
+        <div id="ai-status" style="margin-top:8px;font-size:13px;color:#64748B;display:none;"></div>
       </div>
     </div>
 
@@ -78,6 +88,7 @@
 
   <!-- Scripts -->
   <script src="/js/api.js"></script>
+  <script src="/js/ai-helper.js"></script>
   <script src="/js/wizard.js"></script>
   <script src="/js/form.js"></script>
   <script src="/js/style-picker.js"></script>
@@ -85,15 +96,17 @@
 
   <script>
     /**
-     * Scene picker — loads scenes.json and renders cards.
+     * Scene picker — loads scenes.json and renders cards + AI generation.
      */
     const ScenePicker = {
+      scenesData: null,
+
       async init() {
         const grid = document.getElementById('scene-grid');
         if (!grid) return;
         try {
-          const data = await API.loadTemplate('scenes.json');
-          grid.innerHTML = Object.entries(data.scenes).map(([id, scene]) => {
+          this.scenesData = await API.loadTemplate('scenes.json');
+          grid.innerHTML = Object.entries(this.scenesData.scenes).map(([id, scene]) => {
             const sel = Wizard.state.scene === id ? ' selected' : '';
             return `<div class="scene-card${sel}" data-scene="${id}">
               <div class="scene-icon">${scene.icon}</div>
@@ -110,11 +123,83 @@
               Wizard.state.formData = {};
               Wizard.state.slides = [];
               Wizard._saveToStorage();
+              // Show AI section
+              const aiSection = document.getElementById('ai-generate-section');
+              if (aiSection) aiSection.style.display = 'block';
             });
           });
+
+          // Show AI section if scene already selected
+          if (Wizard.state.scene) {
+            document.getElementById('ai-generate-section').style.display = 'block';
+          }
+
+          // Bind AI generate button
+          this._bindAI();
         } catch (err) {
           grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:40px;color:#EF4444">加载失败: ${err.message}</div>`;
         }
+      },
+
+      async _bindAI() {
+        const btn = document.getElementById('btn-ai-generate');
+        const desc = document.getElementById('ai-description');
+        const status = document.getElementById('ai-status');
+        if (!btn || !desc) return;
+
+        btn.addEventListener('click', async () => {
+          const text = desc.value.trim();
+          if (!text) { alert('请先描述你想要的内容'); return; }
+
+          btn.disabled = true;
+          btn.textContent = '⏳ AI 生成中...';
+          status.style.display = 'block';
+          status.textContent = 'AI 正在为你撰写PPT内容，约需10-20秒...';
+
+          try {
+            const result = await fetch('/api/ai-generate-all', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                description: text,
+                scene: Wizard.state.scene,
+              }),
+            });
+
+            if (!result.ok) {
+              const err = await result.json().catch(() => ({ error: '请求失败' }));
+              throw new Error(err.error || 'AI 服务异常');
+            }
+
+            const data = await result.json();
+
+            // Populate wizard state with AI-generated data
+            Wizard.state.formData = data.title ? { title: data.title } : {};
+            Wizard.state.slides = data.slides || [];
+            if (data.style) {
+              Wizard.state.style = { ...Wizard.state.style, ...data.style };
+            }
+            // Also put the main title into formData for export
+            if (data.title) {
+              Wizard.state.formData[Wizard._findTitleKey()] = data.title;
+            }
+            Wizard._saveToStorage();
+
+            status.textContent = '✅ 生成完成！点击下一步查看内容并预览';
+            status.style.color = '#16A34A';
+
+            // Enable next button highlight
+            const nextBtn = document.getElementById('btn-next');
+            if (nextBtn) { nextBtn.style.animation = 'pulse 1s 3'; }
+
+          } catch (err) {
+            status.textContent = '❌ ' + (err.message || '生成失败');
+            status.style.color = '#EF4444';
+          } finally {
+            btn.disabled = false;
+            btn.textContent = '✨ AI 生成整份PPT';
+          }
+        });
       },
     };
 

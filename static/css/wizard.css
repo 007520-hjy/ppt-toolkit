@@ -122,6 +122,61 @@ body {
 }
 .btn-ghost:hover { text-decoration: underline; }
 
+/* AI helper button */
+.input-row {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+.input-row input, .input-row textarea {
+  flex: 1;
+}
+.btn-ai {
+  flex-shrink: 0;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 2px dashed var(--accent);
+  background: white;
+  color: var(--accent);
+  transition: all 0.2s;
+  white-space: nowrap;
+  font-family: var(--font-body);
+}
+.btn-ai:hover { background: var(--light-bg); border-style: solid; }
+.btn-ai:disabled { opacity: 0.6; cursor: not-allowed; }
+.btn-ai-disabled {
+  border-color: #CBD5E1;
+  color: #94A3B8;
+  cursor: help;
+}
+
+/* AI model download progress */
+.ai-progress-bar {
+  background: #EFF6FF;
+  border: 1px solid #BFDBFE;
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin-bottom: 20px;
+  position: relative;
+  overflow: hidden;
+}
+.ai-progress-fill {
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  background: #BFDBFE;
+  transition: width 0.5s;
+  width: 0%;
+}
+.ai-progress-text {
+  position: relative;
+  z-index: 1;
+  font-size: 13px;
+  color: #1E40AF;
+}
+
 /* Scene cards */
 .scene-grid {
   display: grid;
@@ -323,6 +378,12 @@ body {
   animation: spin 0.8s linear infinite;
 }
 @keyframes spin { to { transform: rotate(360deg); } }
+
+/* Pulse animation for AI button */
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(74,144,217,0.4); }
+  50% { box-shadow: 0 0 0 12px rgba(74,144,217,0); }
+}
 
 /* Responsive */
 @media (max-width: 768px) {
