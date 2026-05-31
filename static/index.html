@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PPT Toolkit — 免费PPT生成工具</title>
+  <link rel="stylesheet" href="/css/themes.css">
+  <link rel="stylesheet" href="/css/wizard.css">
+  <link rel="stylesheet" href="/css/preview.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="app-header">
+    <h1>📊 PPT Toolkit</h1>
+    <span class="badge">免费 · 模板驱动 · 无需登录</span>
+  </header>
+
+  <!-- Progress Bar -->
+  <div class="progress-bar" id="progress-bar"></div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+
+    <!-- Step 1: Select Scene -->
+    <div class="step-panel active" id="step-1">
+      <h2>第一步：选择场景</h2>
+      <p class="step-desc">你想做什么类型的PPT？选一个开始吧</p>
+      <div class="scene-grid" id="scene-grid">
+        <!-- Populated by ScenePicker -->
+        <div style="grid-column:1/-1;text-align:center;padding:40px;color:#94A3B8">加载中...</div>
+      </div>
+    </div>
+
+    <!-- Step 2: Fill Form -->
+    <div class="step-panel" id="step-2">
+      <div id="form-container">
+        <p style="color:#94A3B8;text-align:center;padding:40px">请先在上一步选择场景</p>
+      </div>
+      <button class="btn-ghost" id="toggle-example" style="margin-top:12px">💡 查看填写示例</button>
+      <div class="example-panel" id="example-content"></div>
+    </div>
+
+    <!-- Step 3: Choose Style -->
+    <div class="step-panel" id="step-3">
+      <div id="style-container">
+        <p style="color:#94A3B8;text-align:center;padding:40px">加载风格选项中...</p>
+      </div>
+    </div>
+
+    <!-- Step 4: Preview -->
+    <div class="step-panel" id="step-4">
+      <div id="preview-container">
+        <p style="color:#94A3B8;text-align:center;padding:40px">正在生成预览...</p>
+      </div>
+    </div>
+
+    <!-- Step 5: Export -->
+    <div class="step-panel" id="step-5">
+      <div class="export-panel">
+        <div class="check-icon">🚀</div>
+        <h2>准备导出</h2>
+        <p>点击下方按钮，生成并下载 .pptx 文件</p>
+        <p style="font-size:13px;color:#94A3B8">兼容 PowerPoint、WPS、Google Slides</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Navigation -->
+  <div class="main-content" style="margin-top:0">
+    <div class="step-actions">
+      <button class="btn btn-secondary" id="btn-prev">← 上一步</button>
+      <span style="color:#94A3B8;font-size:13px;align-self:center"></span>
+      <button class="btn btn-primary" id="btn-next">下一步 →</button>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="/js/api.js"></script>
+  <script src="/js/wizard.js"></script>
+  <script src="/js/form.js"></script>
+  <script src="/js/style-picker.js"></script>
+  <script src="/js/preview.js"></script>
+
+  <script>
+    /**
+     * Scene picker — loads scenes.json and renders cards.
+     */
+    const ScenePicker = {
+      async init() {
+        const grid = document.getElementById('scene-grid');
+        if (!grid) return;
+        try {
+          const data = await API.loadTemplate('scenes.json');
+          grid.innerHTML = Object.entries(data.scenes).map(([id, scene]) => {
+            const sel = Wizard.state.scene === id ? ' selected' : '';
+            return `<div class="scene-card${sel}" data-scene="${id}">
+              <div class="scene-icon">${scene.icon}</div>
+              <div class="scene-name">${scene.name}</div>
+              <div class="scene-desc">${scene.description}</div>
+            </div>`;
+          }).join('');
+
+          grid.querySelectorAll('.scene-card').forEach(card => {
+            card.addEventListener('click', () => {
+              grid.querySelectorAll('.scene-card').forEach(c => c.classList.remove('selected'));
+              card.classList.add('selected');
+              Wizard.state.scene = card.dataset.scene;
+              Wizard.state.formData = {};
+              Wizard.state.slides = [];
+              Wizard._saveToStorage();
+            });
+          });
+        } catch (err) {
+          grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:40px;color:#EF4444">加载失败: ${err.message}</div>`;
+        }
+      },
+    };
+
+    // Initialize everything
+    document.addEventListener('DOMContentLoaded', () => {
+      Wizard.init();
+    });
+  </script>
+</body>
+</html>

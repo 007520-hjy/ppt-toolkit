@@ -1,0 +1,20 @@
+{
+  "palettes": {
+    "deep-blue": {"name": "深海蓝", "category": "商务", "primary": "#1B3A5C", "secondary": "#2D5F8A", "accent": "#4A90D9", "background": "#FFFFFF", "text": "#1A1A2E", "light_bg": "#F0F4F8", "dark_text": "#FFFFFF"},
+    "graphite": {"name": "石墨灰", "category": "商务", "primary": "#3A3A3A", "secondary": "#5C5C5C", "accent": "#8B8B8B", "background": "#FFFFFF", "text": "#1A1A1A", "light_bg": "#F5F5F5", "dark_text": "#FFFFFF"},
+    "burgundy": {"name": "勃艮第红", "category": "商务", "primary": "#722F37", "secondary": "#8B3A44", "accent": "#C4727A", "background": "#FFFAFA", "text": "#2C2C2C", "light_bg": "#FFF0F0", "dark_text": "#FFFFFF"},
+    "navy-gold": {"name": "藏青金", "category": "商务", "primary": "#1C2833", "secondary": "#2E4053", "accent": "#C9A96E", "background": "#FFFFFF", "text": "#1A1A1A", "light_bg": "#F8F6F0", "dark_text": "#FFFFFF"},
+    "cyber-purple": {"name": "赛博紫", "category": "科技", "primary": "#6C3CE1", "secondary": "#8B5CF6", "accent": "#A78BFA", "background": "#FFFFFF", "text": "#1E1B4B", "light_bg": "#F5F3FF", "dark_text": "#FFFFFF"},
+    "aurora-teal": {"name": "极光蓝绿", "category": "科技", "primary": "#0D7377", "secondary": "#14A3A8", "accent": "#32D9C0", "background": "#FFFFFF", "text": "#1A2332", "light_bg": "#F0FDFA", "dark_text": "#FFFFFF"},
+    "night-green": {"name": "暗夜绿", "category": "科技", "primary": "#1B4332", "secondary": "#2D6A4F", "accent": "#52B788", "background": "#FFFFFF", "text": "#1A1A1A", "light_bg": "#F0FDF4", "dark_text": "#FFFFFF"},
+    "digital-cyan": {"name": "数字青", "category": "科技", "primary": "#0077B6", "secondary": "#00B4D8", "accent": "#48CAE4", "background": "#FFFFFF", "text": "#03045E", "light_bg": "#F0F9FF", "dark_text": "#FFFFFF"},
+    "sunset-orange": {"name": "日落橙", "category": "创意", "primary": "#E85D04", "secondary": "#F48C06", "accent": "#FFBA08", "background": "#FFFFFF", "text": "#370617", "light_bg": "#FFF7ED", "dark_text": "#FFFFFF"},
+    "sakura-pink": {"name": "樱花粉", "category": "创意", "primary": "#D53F8C", "secondary": "#DD6B9C", "accent": "#FBB6CE", "background": "#FFFAFD", "text": "#521B41", "light_bg": "#FFF0F7", "dark_text": "#FFFFFF"},
+    "mint-green": {"name": "薄荷绿", "category": "创意", "primary": "#2B9348", "secondary": "#55A630", "accent": "#80B918", "background": "#FFFFFF", "text": "#132A13", "light_bg": "#F0FFF1", "dark_text": "#FFFFFF"},
+    "lemon-yellow": {"name": "柠檬黄", "category": "创意", "primary": "#D4A017", "secondary": "#E8C547", "accent": "#F5E663", "background": "#FFFFFF", "text": "#3D3100", "light_bg": "#FFFDE7", "dark_text": "#1A1A1A"},
+    "black-gold": {"name": "黑金", "category": "高端", "primary": "#0A0A0A", "secondary": "#1A1A1A", "accent": "#D4AF37", "background": "#FFFFFF", "text": "#0A0A0A", "light_bg": "#F8F6F0", "dark_text": "#FFFFFF"},
+    "champagne": {"name": "香槟白", "category": "高端", "primary": "#8B7D6B", "secondary": "#A89880", "accent": "#C9B99A", "background": "#FDFBF7", "text": "#2C2416", "light_bg": "#F5F0E8", "dark_text": "#2C2416"},
+    "obsidian": {"name": "曜石灰", "category": "高端", "primary": "#2D3436", "secondary": "#404B4D", "accent": "#636E72", "background": "#FFFFFF", "text": "#2D3436", "light_bg": "#F0F0F0", "dark_text": "#FFFFFF"},
+    "midnight-blue": {"name": "午夜蓝", "category": "高端", "primary": "#0F172A", "secondary": "#1E3A5F", "accent": "#3B82F6", "background": "#FFFFFF", "text": "#0F172A", "light_bg": "#EFF6FF", "dark_text": "#FFFFFF"}
+  }
+}

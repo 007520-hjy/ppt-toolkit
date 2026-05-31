@@ -1,0 +1,146 @@
+{
+  "scenes": {
+    "work-report": {
+      "id": "work-report",
+      "name": "工作汇报",
+      "icon": "📊",
+      "description": "周报、月报、年终总结，适合向领导或团队汇报工作情况",
+      "fields": [
+        {"key": "period", "label": "汇报周期", "type": "text", "required": true, "placeholder": "例如：2025年5月、2025年Q2", "hint": "你汇报的时间范围是什么？会出现在封面页"},
+        {"key": "department", "label": "部门/团队", "type": "text", "required": false, "placeholder": "例如：产品研发部", "hint": "你的部门或团队名称，可选"},
+        {"key": "achievements", "label": "核心成果", "type": "textarea", "required": true, "placeholder": "完成了哪些主要工作？取得了什么成绩？", "hint": "列出2-5项最重要的成果，用数据说话效果更好。每项一行"},
+        {"key": "metrics", "label": "关键数据", "type": "keyvalue_list", "required": false, "placeholder": "指标名：数值（如 销售额：120万）", "hint": "用数字展示成果，会生成图表页。格式：指标名：数值，每项一行"},
+        {"key": "problems", "label": "问题与反思", "type": "textarea", "required": false, "placeholder": "遇到了什么问题？怎么解决的？", "hint": "诚实地列出困难和改进方向，显得更专业"},
+        {"key": "next_plan", "label": "下阶段计划", "type": "textarea", "required": true, "placeholder": "下一步要做什么？目标是什么？", "hint": "列出接下来要做的事情和目标，给人方向感"}
+      ],
+      "example": {
+        "period": "2025年5月",
+        "department": "产品研发部",
+        "achievements": "完成用户系统重构，响应速度提升40%\n上线智能推荐模块，点击率提升25%\n修复P0级别bug共12个",
+        "metrics": "月活用户：50万\n系统可用率：99.9%\n迭代次数：4次",
+        "problems": "月初服务器不稳定导致两次短暂宕机，已通过扩容解决\n新功能上线节奏偏快，后续将加强测试环节",
+        "next_plan": "Q2冲刺：完成支付模块上线\n技术债清理：重构旧订单系统\n团队建设：招聘2名前端工程师"
+      }
+    },
+    "product-launch": {
+      "id": "product-launch",
+      "name": "产品发布",
+      "icon": "🚀",
+      "description": "新产品发布会、功能上线通知，适合向用户或媒体介绍产品",
+      "fields": [
+        {"key": "product_name", "label": "产品名称", "type": "text", "required": true, "placeholder": "例如：ChatPPT智能演示工具", "hint": "产品叫什么名字？会作为封面大标题"},
+        {"key": "slogan", "label": "产品口号", "type": "text", "required": false, "placeholder": "例如：一句话，让PPT自动生成", "hint": "用一句话概括产品，能让人记住的那种"},
+        {"key": "selling_points", "label": "核心卖点", "type": "textarea", "required": true, "placeholder": "这个产品解决了什么问题？有什么过人之处？", "hint": "3-5个核心卖点，每个一句话。这是用户最关心的部分"},
+        {"key": "target_users", "label": "目标用户", "type": "text", "required": false, "placeholder": "例如：职场白领、教师、创业者", "hint": "谁会用到这个产品？越具体越好"},
+        {"key": "competitors", "label": "竞品对比", "type": "keyvalue_list", "required": false, "placeholder": "竞品名：我们的优势", "hint": "和同类产品比，有什么优势？"},
+        {"key": "pricing", "label": "定价信息", "type": "text", "required": false, "placeholder": "例如：免费版/专业版 ¥99/月", "hint": "怎么收费？如果免费就说免费"},
+        {"key": "launch_date", "label": "上市时间", "type": "text", "required": false, "placeholder": "例如：2025年6月", "hint": "什么时候发布/上市？"}
+      ],
+      "example": {
+        "product_name": "ChatPPT智能演示工具",
+        "slogan": "一句话，让PPT自动生成",
+        "selling_points": "AI驱动：输入想法，秒出完整PPT\n模板丰富：200+专业模板随意切换\n一键换肤：配色字体瞬间变换\n多端同步：网页编辑，手机查看",
+        "target_users": "职场白领、教师、创业者、学生",
+        "competitors": "传统PPT软件：我们更快，无需排版技能\n在线模板工具：我们更智能，内容自动生成",
+        "pricing": "免费版可用 / 专业版 ¥99/月",
+        "launch_date": "2025年6月"
+      }
+    },
+    "business-plan": {
+      "id": "business-plan",
+      "name": "商业计划书",
+      "icon": "💼",
+      "description": "融资BP、创业计划，适合向投资人展示商业构想",
+      "fields": [
+        {"key": "project_name", "label": "项目名称", "type": "text", "required": true, "placeholder": "例如：某某在线教育平台", "hint": "项目叫什么名字？"},
+        {"key": "overview", "label": "项目概述", "type": "textarea", "required": true, "placeholder": "一句话说清楚你在做什么", "hint": "用最简洁的话描述你的项目，投资人看的第一件事"},
+        {"key": "problem", "label": "解决什么问题", "type": "textarea", "required": true, "placeholder": "市场上存在什么痛点？用户有什么未被满足的需求？", "hint": "说明为什么这个世界需要你的项目"},
+        {"key": "solution", "label": "你的解决方案", "type": "textarea", "required": true, "placeholder": "你怎么解决上面的问题？", "hint": "你的产品/服务如何解决痛点"},
+        {"key": "market_size", "label": "市场规模", "type": "text", "required": false, "placeholder": "例如：市场规模500亿，年增长15%", "hint": "这个市场有多大？给出数据来源更好"},
+        {"key": "business_model", "label": "商业模式", "type": "textarea", "required": true, "placeholder": "怎么赚钱？", "hint": "收入来源是什么？定价策略？"},
+        {"key": "team", "label": "团队介绍", "type": "textarea", "required": false, "placeholder": "核心成员：姓名、角色、背景", "hint": "团队成员有什么经验和能力？"},
+        {"key": "funding", "label": "融资需求", "type": "text", "required": false, "placeholder": "例如：融资500万，出让10%股份", "hint": "需要多少钱？用于什么？"}
+      ],
+      "example": {
+        "project_name": "绿洲在线教育平台",
+        "overview": "面向三四线城市中小学生的AI个性化学习平台",
+        "problem": "优质教育资源集中在一二线城市，三四线城市学生缺少好老师和个性化辅导",
+        "solution": "AI自适应学习系统，根据每个学生的水平自动调整教学内容和难度，匹配最适合的学习路径",
+        "market_size": "K12在线教育市场3000亿，年增长20%",
+        "business_model": "会员订阅制：基础版免费，高级版¥299/月\n学校合作：批量采购，按学生数量收费",
+        "team": "张三 - CEO，前某教育集团副总裁\n李四 - CTO，前BAT高级工程师，AI方向博士",
+        "funding": "本轮融资500万，出让10%，用于产品迭代和市场拓展"
+      }
+    },
+    "teaching": {
+      "id": "teaching",
+      "name": "教学课件",
+      "icon": "📚",
+      "description": "课堂教学、培训材料，适合教师和培训师制作课件",
+      "fields": [
+        {"key": "course_title", "label": "课程标题", "type": "text", "required": true, "placeholder": "例如：初中物理 - 力学基础", "hint": "这节课叫什么？"},
+        {"key": "target_audience", "label": "授课对象", "type": "text", "required": false, "placeholder": "例如：初二学生、新入职员工", "hint": "给谁上课？"},
+        {"key": "chapters", "label": "章节要点", "type": "textarea", "required": true, "placeholder": "第一章：...\n第二章：...", "hint": "列出这节课要讲的几个章节，每章一行"},
+        {"key": "key_points", "label": "知识点详解", "type": "textarea", "required": true, "placeholder": "重点概念和定义...", "hint": "每个章节的核心知识点，会展示在内容页上"},
+        {"key": "examples", "label": "举例说明", "type": "textarea", "required": false, "placeholder": "生活中的例子、练习题...", "hint": "用具体例子帮助学生理解，越贴近生活越好"},
+        {"key": "homework", "label": "课后思考", "type": "text", "required": false, "placeholder": "例如：请思考...并完成课后练习第3题", "hint": "布置什么作业或思考题？"}
+      ],
+      "example": {
+        "course_title": "初中物理 - 力学基础",
+        "target_audience": "初二学生",
+        "chapters": "一、什么是力\n二、力的三要素\n三、重力与质量\n四、摩擦力",
+        "key_points": "力是物体对物体的作用，单位是牛顿(N)\n力的三要素：大小、方向、作用点\n重力公式 G=mg，g=9.8N/kg\n摩擦力分为静摩擦和滑动摩擦",
+        "examples": "用手推桌子→感受力的作用\n苹果从树上落下→重力\n冰面上行走困难→摩擦力小",
+        "homework": "完成课本P45练习题1-5题，思考：如果没有摩擦力世界会怎样？"
+      }
+    },
+    "event-planning": {
+      "id": "event-planning",
+      "name": "活动策划",
+      "icon": "🎉",
+      "description": "年会、团建、发布会等活动方案，适合活动策划人员",
+      "fields": [
+        {"key": "event_name", "label": "活动名称", "type": "text", "required": true, "placeholder": "例如：2025年公司年会", "hint": "活动叫什么？"},
+        {"key": "theme", "label": "活动主题", "type": "text", "required": false, "placeholder": "例如：乘风破浪，共创未来", "hint": "活动的主旨口号"},
+        {"key": "datetime", "label": "时间地点", "type": "text", "required": true, "placeholder": "例如：2025年6月15日 14:00-18:00，XX大酒店3楼宴会厅", "hint": "活动什么时候在哪办？"},
+        {"key": "schedule", "label": "流程安排", "type": "textarea", "required": true, "placeholder": "14:00 开场致辞\n14:30 表演环节\n...", "hint": "活动的时间线和环节，每项一行"},
+        {"key": "budget", "label": "预算", "type": "keyvalue_list", "required": false, "placeholder": "场地费：5000\n餐饮：3000\n...", "hint": "各项费用预估，每项一行"},
+        {"key": "expected_effect", "label": "预期效果", "type": "text", "required": false, "placeholder": "例如：提升团队凝聚力，留下美好回忆", "hint": "希望活动达到什么效果？"}
+      ],
+      "example": {
+        "event_name": "2025年XX公司年会",
+        "theme": "乘风破浪，共创未来",
+        "datetime": "2025年12月28日 18:00-22:00，XX大酒店3楼宴会厅",
+        "schedule": "18:00 签到入场\n18:30 主持人开场\n18:40 领导致辞\n19:00 年度表彰\n19:30 晚宴开始\n20:30 抽奖环节\n21:00 自由交流\n22:00 活动结束",
+        "budget": "场地租赁：5000\n餐饮：20000\n奖品采购：8000\n物料制作：2000\n总计：35000",
+        "expected_effect": "表彰优秀员工，增强团队凝聚力，为新一年蓄力"
+      }
+    },
+    "resume": {
+      "id": "resume",
+      "name": "个人简历",
+      "icon": "📝",
+      "description": "求职简历、个人介绍，适合求职者和自由职业者",
+      "fields": [
+        {"key": "name", "label": "姓名", "type": "text", "required": true, "placeholder": "全名", "hint": "你的名字"},
+        {"key": "title", "label": "求职意向/职位", "type": "text", "required": true, "placeholder": "例如：高级前端工程师", "hint": "你想找什么工作？"},
+        {"key": "contact", "label": "联系方式", "type": "text", "required": true, "placeholder": "电话：138xxxx / 邮箱：xx@xx.com", "hint": "HR怎么联系你？"},
+        {"key": "summary", "label": "个人简介", "type": "textarea", "required": false, "placeholder": "X年经验，擅长...", "hint": "用2-3句话概括你的核心优势"},
+        {"key": "education", "label": "教育经历", "type": "textarea", "required": false, "placeholder": "2018-2022 XX大学 XX专业 本科", "hint": "学校、专业、学历，从最近开始写"},
+        {"key": "experience", "label": "工作经历", "type": "textarea", "required": true, "placeholder": "2023-至今 XX公司 XX岗位\n负责...\n成果：...", "hint": "公司、岗位、时间、做过的项目和成绩"},
+        {"key": "skills", "label": "技能标签", "type": "text", "required": false, "placeholder": "Python · React · 数据分析 · 项目管理", "hint": "你会什么技能？用 · 分隔，会生成技能标签页"},
+        {"key": "projects", "label": "项目经验", "type": "textarea", "required": false, "placeholder": "项目名称：简介\n你的角色：...\n成果：...", "hint": "挑2-3个最拿得出手的项目"}
+      ],
+      "example": {
+        "name": "张三",
+        "title": "高级前端工程师",
+        "contact": "13812345678 · zhangsan@email.com · github.com/zhangsan",
+        "summary": "5年前端开发经验，精通React和TypeScript，主导过3个大型项目的前端架构设计",
+        "education": "2014-2018 清华大学 计算机科学与技术 本科",
+        "experience": "2021-至今 XX科技 高级前端工程师\n负责核心产品前端架构，带领4人团队\n主导组件库建设，开发效率提升50%",
+        "skills": "React · TypeScript · Node.js · Webpack · 性能优化 · 团队管理",
+        "projects": "企业级组件库：从零搭建公司内部组件库，包含60+组件\n低代码平台：负责前端核心引擎开发，支持拖拽生成页面"
+      }
+    }
+  }
+}

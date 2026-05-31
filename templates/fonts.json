@@ -1,0 +1,14 @@
+{
+  "font_pairs": {
+    "yahei": {"name": "微软雅黑", "category": "中文现代", "title_font": "Microsoft YaHei", "body_font": "Microsoft YaHei", "title_size_ratio": 1.6},
+    "source-han-sans": {"name": "思源黑体", "category": "中文现代", "title_font": "Source Han Sans SC", "body_font": "Source Han Sans SC", "title_size_ratio": 1.5},
+    "alibaba-sans": {"name": "阿里巴巴普惠体", "category": "中文现代", "title_font": "Alibaba PuHuiTi", "body_font": "Alibaba PuHuiTi", "title_size_ratio": 1.5},
+    "harmony-sans": {"name": "HarmonyOS Sans", "category": "中文现代", "title_font": "HarmonyOS Sans SC", "body_font": "HarmonyOS Sans SC", "title_size_ratio": 1.5},
+    "source-han-serif": {"name": "思源宋体", "category": "中文经典", "title_font": "Source Han Serif SC", "body_font": "Source Han Serif SC", "title_size_ratio": 1.5},
+    "fz-shusong": {"name": "方正书宋", "category": "中文经典", "title_font": "FZShuSong-Z01", "body_font": "FZShuSong-Z01", "title_size_ratio": 1.5},
+    "inter-calibri": {"name": "Inter + Calibri", "category": "英文", "title_font": "Inter", "body_font": "Calibri", "title_size_ratio": 1.5},
+    "poppins-roboto": {"name": "Poppins + Roboto", "category": "英文", "title_font": "Poppins", "body_font": "Roboto", "title_size_ratio": 1.4},
+    "zcool-gaoduan": {"name": "站酷高端黑", "category": "个性", "title_font": "ZCOOL GaoDuanHei", "body_font": "Microsoft YaHei", "title_size_ratio": 1.5},
+    "deyihei": {"name": "得意黑", "category": "个性", "title_font": "DeyiHei", "body_font": "Microsoft YaHei", "title_size_ratio": 1.5}
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "slide_types": {
+    "cover": {
+      "name": "封面页",
+      "description": "演示文稿的第一页",
+      "variants": [
+        {"id": "cover-center", "name": "居中标题", "icon": "⬆️", "description": "标题居中，上下结构"},
+        {"id": "cover-left", "name": "左对齐", "icon": "⬅️", "description": "标题左对齐，右边留白放装饰"},
+        {"id": "cover-full", "name": "全幅背景", "icon": "🖼️", "description": "大色块背景，标题叠加其上"}
+      ]
+    },
+    "content": {
+      "name": "内容页",
+      "description": "正文内容展示",
+      "variants": [
+        {"id": "content-left-right", "name": "左右分栏", "icon": "◧", "description": "左文右图，或左图右文"},
+        {"id": "content-top-bottom", "name": "上下结构", "icon": "⬜", "description": "标题在上，内容在下"},
+        {"id": "content-cards", "name": "卡片式", "icon": "▦", "description": "多个要点用卡片平铺展示"},
+        {"id": "content-timeline", "name": "时间轴", "icon": "➡️", "description": "按时间线排列内容"}
+      ]
+    },
+    "data": {
+      "name": "图表页",
+      "description": "数据和指标展示",
+      "variants": [
+        {"id": "data-metrics", "name": "指标卡片", "icon": "🃏", "description": "关键数字用大号字体突出"},
+        {"id": "data-bar", "name": "柱状对比", "icon": "📊", "description": "多项数据横向对比"},
+        {"id": "data-table", "name": "表格陈列", "icon": "📋", "description": "结构化数据用表格展示"}
+      ]
+    },
+    "end": {
+      "name": "结束页",
+      "description": "致谢和联系方式",
+      "variants": [
+        {"id": "end-center", "name": "居中致谢", "icon": "🙏", "description": "谢谢/联系方式居中"},
+        {"id": "end-split", "name": "分栏致谢", "icon": "◨", "description": "左致谢，右联系方式和二维码"}
+      ]
+    }
+  },
+  "default_layouts": {
+    "cover": "cover-center",
+    "content": "content-top-bottom",
+    "data": "data-metrics",
+    "end": "end-center"
+  }
+}

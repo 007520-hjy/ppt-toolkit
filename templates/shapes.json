@@ -1,0 +1,13 @@
+{
+  "shapes": {
+    "rounded": {"name": "圆角", "description": "所有矩形元素使用圆角，柔和现代", "corner_radius": 12, "border_style": "none"},
+    "sharp": {"name": "直角", "description": "经典硬朗风格，适合商务正式场合", "corner_radius": 0, "border_style": "none"},
+    "outline": {"name": "描边", "description": "主要元素使用描边而非填充，轻盈通透", "corner_radius": 0, "border_style": "solid", "border_width": 2},
+    "shadow": {"name": "投影", "description": "卡片和元素添加阴影，层次感强", "corner_radius": 8, "border_style": "none", "shadow": true}
+  },
+  "density": {
+    "minimal": {"name": "极简", "description": "纯色背景，少装饰，大留白", "bg_style": "solid", "decorations": false, "icon_usage": "none"},
+    "moderate": {"name": "适中", "description": "配色点缀、细线分隔、小图标（推荐）", "bg_style": "accent_bar", "decorations": true, "icon_usage": "small"},
+    "rich": {"name": "丰富", "description": "渐变背景、几何装饰、色块叠加", "bg_style": "gradient", "decorations": true, "icon_usage": "large"}
+  }
+}
